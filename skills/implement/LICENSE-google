@@ -1,0 +1,10 @@
+Attribution
+
+go.md, go-best-practices.md and rust.md are distilled from the Google Style
+Guides (https://google.github.io/styleguide/). code-review/google-review.md is
+distilled from Google's Engineering Practices documentation
+(https://google.github.io/eng-practices/).
+
+Both sources are licensed under the Creative Commons Attribution 3.0 License
+(https://creativecommons.org/licenses/by/3.0/). The distilled files are
+summaries, not copies, and are changed from the originals.

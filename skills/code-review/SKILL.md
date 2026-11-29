@@ -41,6 +41,13 @@ On top of whatever the repo documents, the Standards axis always carries the **s
 - **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
 - **Always a judgement call.** Each smell is a labelled heuristic ("possible Feature Envy"), never a hard violation. Like any standard here, skip anything tooling already enforces.
 
+The Standards axis also carries the **Google baseline** in [google-review.md](google-review.md): Google's code review standard, its checklist, and its finding labels (`Nit:`, `Optional:`, `FYI:`). For each language in the diff, add its style file from `../implement/`:
+
+- Go (`.go`, `go.mod`): `go.md` and `go-best-practices.md`. Report a `go-best-practices.md` finding as `Optional:` at most.
+- Rust (`.rs`, `Cargo.toml`): `rust.md`.
+
+For other languages, add no style file. The same two rules apply: a documented repo standard overrides the Google baseline, and tooling-enforced rules are skipped. Do not issue an approve or request-changes verdict.
+
 Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 - **Mysterious Name**: a function, variable, or type whose name doesn't reveal what it does or holds. → rename it; if no honest name comes, the design's murky.
@@ -62,6 +69,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The paths of `google-review.md` and the language style files for the diff. Tell the sub-agent to read them and to label each finding `Nit:`, `Optional:` or `FYI:` as that file describes (unlabeled means must fix).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:

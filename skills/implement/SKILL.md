@@ -58,6 +58,18 @@ prevents data loss, security measures, or anything explicitly requested.
   do, allow one writer and enforce it in the structure.
 - If code is already clear and local, leave it.
 
+## Language standards
+
+Before you write or change code, check which languages the change touches.
+Read the matching Google style files:
+
+- Go (`.go`, `go.mod`): [go.md](go.md) and [go-best-practices.md](go-best-practices.md).
+- Rust (`.rs`, `Cargo.toml`): [rust.md](rust.md).
+
+For other languages, read nothing. The repo's own standards and tooling
+override these files. Doc comments on exported Go and Rust items stay, as the
+`no-comments` exception for public API contracts allows.
+
 ## Seams
 
 A **seam** is the public boundary you test at. Tests live at seams, never
