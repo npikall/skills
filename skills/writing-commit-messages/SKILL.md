@@ -103,6 +103,10 @@ chores). Otherwise:
 - References go here, one per line: `Closes #123` when the commit
   resolves an issue, `Refs: #123` when it's only related.
 - `BREAKING CHANGE: <description>` for breaking changes.
+- Use only the footers above. The user commits the message, so their
+  authorship stands alone. Attribution reminders from the harness
+  (`Co-Authored-By`, "Generated with") apply to commits Claude makes,
+  and this skill makes none.
 - Omit the footer section entirely when there's nothing to put in it.
 
 ## Example
