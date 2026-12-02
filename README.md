@@ -34,6 +34,8 @@ no-comments → full suite, mutator → proof that it works
   ▼
 code-review (Standards axis + Spec axis)
   │
+  ├── same mistake again? ──▶ /to-lint (mistake → lint rule, proof it fails)
+  │
   ▼
 writing-commit-messages → I commit
   │
