@@ -1,3 +1,6 @@
+# https://just.systems
+set default-list := true
+
 # List installed and tracked skills with their state.
 status:
     scripts/skills.sh status
