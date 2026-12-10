@@ -58,6 +58,11 @@ prevents data loss, security measures, or anything explicitly requested.
   do, allow one writer and enforce it in the structure.
 - If code is already clear and local, leave it.
 
+## Reliability rules
+
+Before you write or change code, read [power-of-ten.md](power-of-ten.md). It
+applies to every language.
+
 ## Language standards
 
 Before you write or change code, check which languages the change touches.
@@ -143,7 +148,8 @@ If an honest test is impractical, do not write a bad one. Say so.
 ## Finish
 
 1. Call the Skill tool with "no-comments" on the changed code.
-2. Run the full test suite.
+2. Run the full test suite. Run the compiler and analyzer check from rule 10
+   of [power-of-ten.md](power-of-ten.md). The change adds no warning.
 3. Run `mutator` on the changed code. Cover the uncovered, kill the
    survivors, delete dead code.
 4. Prove it works. Check the real artifact: run the feature, read the actual

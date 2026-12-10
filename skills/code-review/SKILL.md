@@ -46,7 +46,11 @@ The Standards axis also carries the **Google baseline** in [google-review.md](go
 - Go (`.go`, `go.mod`): `go.md` and `go-best-practices.md`. Report a `go-best-practices.md` finding as `Optional:` at most.
 - Rust (`.rs`, `Cargo.toml`): `rust.md`.
 
-For other languages, add no style file. The same two rules apply: a documented repo standard overrides the Google baseline, and tooling-enforced rules are skipped. Do not issue an approve or request-changes verdict.
+For other languages, add no style file.
+
+For every language, the Standards axis also carries the **Power of Ten baseline** in `../implement/power-of-ten.md`. Report a finding from it as `Optional:` at most, and cite the rule number.
+
+For the Google and Power of Ten baselines, the same two rules apply: a documented repo standard overrides them, and tooling-enforced rules are skipped. Do not issue an approve or request-changes verdict.
 
 Each smell reads *what it is* → *how to fix*; match it against the diff:
 
@@ -69,7 +73,7 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The paths of `google-review.md` and the language style files for the diff. Tell the sub-agent to read them and to label each finding `Nit:`, `Optional:` or `FYI:` as that file describes (unlabeled means must fix).
+- The paths of `google-review.md`, `power-of-ten.md` and the language style files for the diff. Tell the sub-agent to read them and to label each finding `Nit:`, `Optional:` or `FYI:` as that file describes (unlabeled means must fix).
 - The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
 
 **Spec sub-agent prompt** should include:

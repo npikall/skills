@@ -62,6 +62,8 @@ Some skills come from other repos and are adapted here:
   dietrichgebert
 - [`danyuchn/asd-ste100-skill`](https://github.com/danyuchn/asd-ste100-skill):
   danyuchn
+- [The Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf): Gerard J.
+  Holzmann, NASA/JPL
 - [`cursor/plugins`](https://github.com/cursor/plugins): Lauren Tan (poteto)
 
 The other skills are my own. Licenses of imported skills are kept in their
