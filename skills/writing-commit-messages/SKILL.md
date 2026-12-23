@@ -17,34 +17,26 @@ them a message they can paste.
 
 ## Hands off the repository
 
-Only run read-only commands to inspect changes. Never stage, commit,
-amend, stash, reset, checkout, restore, rebase, push, or otherwise
-change repository or working-tree state, and don't edit files. This
-holds even if the user says "commit this": suggest the message and
-let them run the commit. The user wants full control over what goes
-into history, and an unexpected commit is annoying to undo.
-
-Allowed (git): `git status`, `git diff`, `git diff --staged`,
-`git log`, `git show`, `git branch --show-current`.
-Allowed (jj, if a `.jj` directory exists): `jj status`, `jj diff`,
-`jj log`, `jj show`. Prefer jj over git in jj repos, since git's view
-of the working copy can be misleading there.
+Never change repository or working-tree state and never edit files,
+even if the user says "commit this". Run only `status`, `diff`, `log`
+and `show` (jj if a `.jj` directory exists, else git, plus
+`git branch --show-current`).
 
 ## Workflow
 
-1. Check status. In git, if anything is staged, base the message on
-   `git diff --staged` only — that is what will be committed. If
-   nothing is staged, use `git diff` (and note untracked files from
-   status) and say the message assumes all changes get staged.
-2. Read `git log --oneline -15` to pick up the scopes and wording the
-   project already uses, so the message fits in.
-3. Look for references: issue/PR numbers in the branch name, diff,
+1. Read status, diff and log in one call:
+   `jj status && jj diff && jj log -n 15` (git:
+   `git status && git diff --staged && git log --oneline -15`). In git,
+   base the message on staged changes. If nothing is staged, use
+   `git diff`, note untracked files, and say that the message assumes
+   all changes get staged. Use the scopes and wording from the log.
+2. Look for references: issue/PR numbers in the branch name, diff,
    or what the user told you.
-4. If the changes are clearly unrelated (e.g. a feature plus an
+3. If the changes are clearly unrelated (e.g. a feature plus an
    unrelated CI fix), say so and suggest how to split them, with a
    message per group and which files belong to each. Let the user
    decide.
-5. Draft the message and present it in a fenced code block so it
+4. Draft the message and present it in a fenced code block so it
    copies cleanly. Add at most a line or two outside the block if
    something needs flagging (assumptions, a possible split, an
    alternative type). No commit command needed unless asked.
