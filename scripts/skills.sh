@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the skills in this repo into Claude Code as symlinks.
+# Install the skills and the claude/ config files into Claude Code as symlinks.
 # Set CLAUDE_DIR to use a target other than ~/.claude.
 set -euo pipefail
 shopt -s nullglob
@@ -17,6 +17,9 @@ check_name() {
 }
 
 tracked_names() { for d in "$repo"/skills/*/; do basename "$d"; done; }
+
+# Files in claude/. Each one has the same relative path in the target.
+config_files() { (cd "$repo/claude" && find . -type f ! -name .DS_Store | sed 's|^\./||'); }
 
 # Installed skill names. synced/ holds claude.ai skills and is not a skill.
 installed_names() {
@@ -51,7 +54,10 @@ cmd_install() {
   for name in $(tracked_names); do
     link "$repo/skills/$name" "$installed/$name" "${1:-}"
   done
-  link "$repo/CLAUDE.md" "$claude/CLAUDE.md" "${1:-}"
+  for file in $(config_files); do
+    mkdir -p "$(dirname "$claude/$file")"
+    link "$repo/claude/$file" "$claude/$file" "${1:-}"
+  done
 }
 
 cmd_uninstall() {
@@ -83,7 +89,7 @@ print_group() {
 }
 
 entry_states() {
-  local tracked name
+  local tracked name file
   tracked=$(tracked_names)
   for name in $( (echo "$tracked"; installed_names) | sort -u); do
     if grep -qxF -- "$name" <<<"$tracked"; then
@@ -92,7 +98,9 @@ entry_states() {
       printf 'untracked\t%s\n' "$name"
     fi
   done
-  printf '%s\tCLAUDE.md\n' "$(link_state "$claude/CLAUDE.md" "$repo/CLAUDE.md")"
+  for file in $(config_files); do
+    printf '%s\t%s\n' "$(link_state "$claude/$file" "$repo/claude/$file")" "$file"
+  done
 }
 
 cmd_status() {

@@ -5,7 +5,7 @@ set default-list := true
 status:
     scripts/skills.sh status
 
-# Symlink the tracked skills and CLAUDE.md into ~/.claude.
+# Symlink the tracked skills and the claude/ files into ~/.claude.
 install force="":
     scripts/skills.sh install {{force}}
 

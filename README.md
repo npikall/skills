@@ -49,7 +49,8 @@ I push → /open-pr → PR on GitHub (after my approval)
 just install
 ```
 
-This links the skills and `CLAUDE.md` into `~/.claude`. Run `just` to see the
+This links the skills into `~/.claude`. It also links each file in `claude/`
+(`CLAUDE.md`, `settings.json`, hooks) to the same path in `~/.claude`. Run `just` to see the
 other commands.
 
 ## Sources

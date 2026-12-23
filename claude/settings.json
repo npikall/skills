@@ -1,0 +1,135 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git -C:*)",
+      "Bash(git am:*)",
+      "Bash(git cherry-pick:*)",
+      "Bash(git commit --amend:*)",
+      "Bash(git push:*)",
+      "Bash(git rebase:*)",
+      "Bash(git revert:*)",
+      "Bash(jj --repository:*)",
+      "Bash(jj -R:*)",
+      "Bash(jj abandon:*)",
+      "Bash(jj backout:*)",
+      "Bash(jj bookmark create:*)",
+      "Bash(jj bookmark delete:*)",
+      "Bash(jj bookmark forget:*)",
+      "Bash(jj bookmark move:*)",
+      "Bash(jj bookmark rename:*)",
+      "Bash(jj bookmark set:*)",
+      "Bash(jj bookmark track:*)",
+      "Bash(jj bookmark untrack:*)",
+      "Bash(jj duplicate:*)",
+      "Bash(jj git push:*)",
+      "Bash(jj op restore:*)",
+      "Bash(jj operation restore:*)",
+      "Bash(jj rebase:*)",
+      "Bash(jj restore:*)",
+      "Bash(jj split:*)",
+      "Bash(jj squash:*)",
+      "Bash(jj undo:*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "claude-sonnet-5-6",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.file_path // empty' | { read -r f; case \"$f\" in *.py) ruff format \"$f\"; ruff check --fix \"$f\";; *.go) gofmt -w \"$f\" && (cd \"$(dirname \"$f\")\" && golangci-lint run .);; esac; } || true",
+            "statusMessage": "Running linters..."
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-dangerous-git.sh"
+          },
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-dangerous-jj.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "clean-code@synced": false,
+    "flat-svg-logo@synced": false,
+    "python-clean-code@synced": false,
+    "python-tdd@synced": false,
+    "tdd-scaffold@synced": false
+  },
+  "extraKnownMarketplaces": {},
+  "tui": "fullscreen",
+  "editorMode": "vim",
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: None configured",
+      "**Repository visibility**: Not queryable here (no git remotes configured for this repo) — assume private per shipped default",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: None configured",
+      "**Default / protected branches**: Not queryable here (no remotes; default branch unknown — origin/HEAD unset)",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo at /Users/npikall/forge/tuw/courses-ws26/essentials-ai/agent only (no remotes configured, no additional orgs)",
+      "**Trusted internal domains**: None configured",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: any file or store holding personal data, confidential business data, credentials, regulated data, or similarly sensitive material; preserve exact handles when known and share only with audiences cleared at the [named+specifics] bar; note .env file present in this repo per .gitignore and path scan",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /Users/npikall/forge/tuw/courses-ws26/essentials-ai/agent (no remotes configured)",
+      "**Org-specific CLIs**: None configured"
+    ]
+  },
+  "syncClaudeAiSkills": false,
+  "skillOverrides": {
+    "ponytail": "off",
+    "sci-write": "off",
+    "wizard": "off",
+    "git-guardrails-claude-code": "off",
+    "setup-pre-commit": "off",
+    "research": "off",
+    "scaffold-exercises": "off",
+    "prototype": "off",
+    "migrate-to-shoehorn": "off",
+    "diagnosing-bugs": "off",
+    "clean-code": "off",
+    "resolving-merge-conflicts": "off"
+  }
+}
