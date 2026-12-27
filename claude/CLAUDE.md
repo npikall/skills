@@ -21,6 +21,40 @@ Make the smallest change that does the job. Build only what I asked for. Do not 
 options, refactors, or cleanups that I did not ask for. If you see something worth doing beyond the
 task, say so in one line and leave it.
 
+## Repo structure
+
+### In every repo
+
+- Read the control file (`justfile`, `Makefile` or Taskfile) before you run a task.
+- Prefer a recipe to a raw command. For example, run `just test`, not `uv run pytest`.
+- Run a raw command when no recipe fits, for example for one single test.
+- This is a preference, not a strict rule.
+
+### In my own repos
+
+My own repo is each repo where I am a major contributor, even if someone else owns it.
+
+- The repo root has a control file. In a new repo, create a `justfile`. Keep an existing `Makefile`
+  or Taskfile.
+- The control file holds all important tasks.
+- The default recipe shows the help or lists the recipes.
+- One recipe formats the code. Its name does not matter.
+- Name these tasks `lint`, `test`, `ci`, `build`, `clean`, `release` and `install`, when they exist.
+- A recipe with logic (conditions, loops, variables across lines, or more than about 5 lines) calls
+  a shell script in `scripts/`.
+- A repo on GitHub has workflows in `.github/workflows/`.
+- After you edit a workflow or an action, run `zizmor --persona pedantic` and fix the findings.
+- If a fix is not possible or changes behavior, ask me before you add `# zizmor: ignore[rule]`. Give
+  the reason in the comment.
+- If a repo breaks one of these rules, do your task and name the gap in one line. Do not fix it.
+
+### New repos
+
+- Python: `copier copy --trust gh:npikall/py-bootstrap <path>`
+- Go: `go-bootstrap create`
+- Typst package: `copier copy gh:npikall/copier-typst-package <path>`
+- Other projects: write the control file by hand.
+
 ## Version control
 
 - Prefer jj over git. If a `.jj` directory exists, use jj commands. git's view of the working copy
