@@ -1,13 +1,13 @@
 ---
 name: open-pr
-description: Open a GitHub pull request for the pushed branch, with a short why, how and proof, and text-native visuals. Posts at once to a repo the user owns, and after approval to any other repo.
+description: Open a GitHub pull request for the pushed branch, with a short why, what changed and verification, and text-native visuals. Posts at once to a repo the user owns, and after approval to any other repo.
 disable-model-invocation: true
 ---
 
 # Open PR
 
 Open a pull request that a reviewer understands at a glance: why the change
-exists, how it works, and what proves it. The user pushes. You draft, then you
+exists, what changed, and how it was verified. The user pushes. You draft, then you
 post with `gh`.
 
 Before you post, change nothing outside `.scratch/` and `.gitignore`.
@@ -23,12 +23,8 @@ In a jj repo without a `.git` directory, `gh` cannot find the repo. Pass
 `jj git remote list`. `gh repo view` takes `<owner>/<name>` as an argument
 instead.
 
-Each of these conditions stops the skill. Tell the user which one holds:
-
-- The branch tip and its remote tip differ, or the remote has no such branch.
-  Ask the user to push or sync it.
-- The conversation shows no proof that the change works. Ask the user to
-  prove it first, for example with `/implement`.
+If the branch tip and its remote tip differ, or the remote has no such
+branch, stop. Ask the user to push or sync it.
 
 The user **owns** the repo when the owner in
 `gh repo view --json owner --jq .owner.login` equals `gh api user --jq .login`.
@@ -45,9 +41,10 @@ If one exists, this run updates that PR instead of creating a new one.
 - The commits and the diff between the base and the branch.
 - The why: the conversation, a spec under `.scratch/`, or an issue. Find the
   issue number in the branch name, the commits or the conversation.
-- The proof: the check that the conversation used to prove the change. Note
-  the commit it ran on. If the branch tip is a different commit, warn the
-  user: `Proof ran on <old>, the branch tip is <new>.`
+- The verification: each step that the conversation took to show that the
+  change is correct, and its result. Note the commit it ran on. If the branch
+  tip is a different commit, warn the user:
+  `Verification ran on <old>, the branch tip is <new>.`
 - A pull request template in `.github/`, `docs/` or the repo root. If one
   exists, fill it in place of the template below.
 
@@ -65,19 +62,23 @@ counting the visuals.
 
 Closes #<n>
 
-## How
+## What changed
 
 - <the approach, one bullet per idea>
 
 <visual, if one earns its place>
 
-## Proof
+## Verification
 
-<one line that names the check, for example "Tested with `scripts/check.sh`"
-or "Checked in the browser at `/settings`">
+- <one step that was taken: what ran or what was checked, and what it showed>
 ```
 
 Omit `Closes #<n>` when no issue exists.
+
+The Verification section lets the reader follow how correctness was
+established, for example "Ran `scripts/check.sh`: all tests pass" or "Opened
+`/settings` in the browser: the new field saves". List only steps that ran.
+When none ran, omit the section, heading included.
 
 ### Visuals
 
@@ -99,12 +100,12 @@ with `/` replaced by `-`.
 
 1. Write the body to the draft file. Add `.scratch/` to `.gitignore` if it is
    not there.
-2. If the user does not own the repo, show the title, the body and any proof
-   warning. Wait for approval or changes. In an owned repo, continue at once.
+2. If the user does not own the repo, show the title, the body and any
+   verification warning. Wait for approval or changes. In an owned repo, continue at once.
 3. Post:
    - New PR: `gh pr create --base <base> --head <branch> --title "<title>" --body-file .scratch/pr-<slug>.md`
    - Open PR: `gh pr edit <number> --title "<title>" --body-file .scratch/pr-<slug>.md`
-4. Show the PR URL and any proof warning. Stop.
+4. Show the PR URL and any verification warning. Stop.
 
 Set no labels, reviewers or assignees. Add `--draft` only when the user asks
 for a draft PR.
