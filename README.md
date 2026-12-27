@@ -40,7 +40,7 @@ code-review (Standards axis + Spec axis)
 writing-commit-messages → I commit
   │
   ▼
-I push → /open-pr → PR on GitHub (after my approval)
+I push → /open-pr → PR on GitHub (I approve first if I do not own the repo)
 ```
 
 ## Installation

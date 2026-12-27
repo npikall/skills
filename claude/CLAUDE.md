@@ -45,6 +45,8 @@ anything you can look up. Decisions are mine: put them to me with your recommend
 Ask me before any action that leaves this machine: GitHub issues, PRs, comments, releases. Draft the
 content first and show it to me.
 
+One exception: when I run `/open-pr` on a repo that I own, post the PR without asking.
+
 ## Writing style
 
 Write chat replies, specs and issues in the STE-flavored mode of Simplified Technical English
