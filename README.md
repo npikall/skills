@@ -26,7 +26,10 @@ shared understanding of the goal
 /to-tickets → .scratch/<slug>/issues/NN-*.md   │
   │           (optional: GitHub issues)        │
   ▼                                            ▼
-/implement  (TDD at agreed seams, codebase-design when needed)
+/implement  (agree on acceptance criteria before any code)
+  │
+  ▼
+TDD at agreed seams  (codebase-design when needed)
   │
   ▼
 no-comments → full suite, mutator → proof that it works

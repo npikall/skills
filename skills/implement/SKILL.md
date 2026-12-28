@@ -70,6 +70,22 @@ For other languages, read nothing. The repo's own standards and tooling
 override these files. Doc comments on exported Go and Rust items stay, as the
 `no-comments` exception for public API contracts allows.
 
+## Acceptance criteria
+
+If the work comes from a grilling session, a spec or a ticket, agree on the
+acceptance criteria before you write a test or code.
+
+- State each criterion as behaviour the user can observe, in the terms of
+  `CONTEXT.md`. Name no modules, functions or test code.
+- Give each criterion at least one example: starting situation, action,
+  expected result.
+- Show the list and wait for the user's approval.
+- Write the approved list into the spec or ticket, if one exists.
+- Do not add, change or drop a criterion without asking. If one turns out to be
+  wrong or impossible, stop and ask.
+- Each criterion needs a test or another proof at Finish. Report the result per
+  criterion.
+
 ## Seams
 
 A **seam** is the public boundary you test at. Tests live at seams, never
