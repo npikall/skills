@@ -8,8 +8,11 @@ disable-model-invocation: true
 ---
 
 Write a handoff document summarising the current conversation so a fresh agent
-can continue the work. Save to the temporary directory of the user's OS
-(`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+can continue the work. Write it as a prompt for another highly capable,
+trusted agent. Do not be overly defensive, trust the agent. Save it as a
+markdown file to the temporary directory of the user's OS (`$TMPDIR`, else
+`/tmp`; `%TEMP%` on Windows) - not the current workspace. The user copies and
+pastes it, so give them the file path.
 
 Include a "suggested skills" section in the document, naming which skills the
 next agent should call the Skill tool for.

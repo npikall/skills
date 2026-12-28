@@ -61,6 +61,8 @@ My own repo is each repo where I am a major contributor, even if someone else ow
   is misleading there.
 - You may write commits, but I prefer to commit myself. By default, suggest a commit message with
   the `writing-commit-messages` skill and stop. Commit only when I ask or a skill tells you to.
+- When you commit, size the commits as the `writing-commit-messages` skill describes. Commit each
+  increment when it is done, because you cannot split it later.
 - To commit, describe only the working copy with `jj desc`, `jj commit` or `git commit`.
 - Start new changes with `jj new`. You may also run `jj new <rev>` on a mutable change.
 - To correct an existing change, run `jj new <rev>` on top of it. Give the new change the subject
@@ -92,6 +94,7 @@ an explicit rewrite.
 - Put one instruction in one sentence.
 - Keep sentences at 20 words or fewer for instructions, 25 for descriptions.
 - Do not use semicolons. Write two sentences.
+- Do not use em dashes or jargon.
 - Do not use phrasal verbs ("set up", "spin up"). Use one verb ("configure", "start").
 - Use verbs, not nouns made from verbs ("check", not "perform a check").
 - Stack no more than 3 nouns.

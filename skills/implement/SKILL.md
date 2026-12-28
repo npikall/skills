@@ -124,9 +124,9 @@ These tools write `.metrics/` into the project root. If the repo's
 Run typechecking and single test files often. Run the full suite once at the
 end.
 
-Refactor only on green, and only to fix a finding from step 3 or from review:
-pin what the code does, change the structure, prove the behavior did not
-change.
+Refactor only on green, and only to fix a finding from step 3,
+the simplification pass or review: pin what the code does, change the
+structure, prove the behavior did not change.
 
 ### Good tests
 
@@ -158,20 +158,33 @@ If an honest test is impractical, do not write a bad one. Say so.
 
 ## Finish
 
-1. Call the Skill tool with "no-comments" on the changed code.
-2. Run the full test suite.
-3. Run `mutator` on the changed code. Cover the uncovered, kill the
+1. Do a simplification pass through the diff. Look for changes that result in
+   net less code:
+   - overdefensive validations of what is already asserted earlier, or of what
+     fails acceptably downstream
+   - overly general functions and small one-time-use helpers
+   - redundant or low-value tests
+
+   There may be none. If so, say so.
+2. Call the Skill tool with "no-comments" on the changed code.
+3. Do an API and documentation pass over the diff. Document inline, in the
+   idiom of the language, as if you publish it as public developer
+   documentation: readable, well explained, not complicated. Avoid em dashes,
+   jargon and heavy use of semicolons. Check that each new or changed name is
+   idiomatic in the language.
+4. Run the full test suite.
+5. Run `mutator` on the changed code. Cover the uncovered, kill the
    survivors, delete dead code.
-4. Prove it works. Check the real artifact: run the feature, read the actual
+6. Prove it works. Check the real artifact: run the feature, read the actual
    value, inspect the diff. Passing tests, "it compiles" and self-reports do
    not count. If a check fails, suspect the check before the system. Script
    the check when you can, and show its output to the user. If the project
    has a `verify-<app>` skill, use it.
-5. Call the Skill tool with "code-review" to review the work.
-6. If out-of-scope work turned up (a bug elsewhere, a follow-up feature),
+7. Call the Skill tool with "code-review" to review the work.
+8. If out-of-scope work turned up (a bug elsewhere, a follow-up feature),
    draft a GitHub issue for each. Ask the user before posting any of them
    with `gh issue create`.
-7. Report briefly: what you did and why, what you skipped and when to add it.
-   Include the proof from step 4.
-8. Call the Skill tool with "writing-commit-messages" to suggest a commit
-   message. Stop.
+9. Report briefly: what you did and why, what you skipped and when to add it.
+   Include the proof from step 6.
+10. Call the Skill tool with "writing-commit-messages" to suggest a commit
+    message. Stop.

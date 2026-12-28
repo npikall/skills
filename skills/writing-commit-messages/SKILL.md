@@ -32,10 +32,12 @@ and `show` (jj if a `.jj` directory exists, else git, plus
    all changes get staged. Use the scopes and wording from the log.
 2. Look for references: issue/PR numbers in the branch name, diff,
    or what the user told you.
-3. If the changes are clearly unrelated (e.g. a feature plus an
-   unrelated CI fix), say so and suggest how to split them, with a
-   message per group and which files belong to each. Let the user
-   decide.
+3. Break the work down into incremental commits on top of each
+   other: nothing too small, and no mega commit. Each commit ships
+   incremental work that is reviewable on its own. Unrelated changes
+   (e.g. a feature plus a CI fix) go in separate commits. If this
+   gives more than one commit, suggest them in order, with a message
+   and the files or hunks for each. Let the user decide.
 4. Draft the message and present it in a fenced code block so it
    copies cleanly. Add at most a line or two outside the block if
    something needs flagging (assumptions, a possible split, an
