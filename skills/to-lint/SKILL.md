@@ -79,5 +79,5 @@ name of a human who approved it.
 
 Report the mistake class, the evidence, the mechanism you chose, the error
 message, and the proof output. List mistakes that no lint can express, with
-the reason. Suggest a commit message with `writing-commit-messages`. Do not
-commit.
+the reason. Record the change
+with `writing-commit-messages`.

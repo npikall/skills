@@ -12,8 +12,9 @@ Implement the work the user describes, directly or in a spec or tickets (often
 under `.scratch/`). Read `CONTEXT.md` (if it exists) so names match the domain
 language, and respect ADRs in the area you touch.
 
-The user commits and pushes. Never stage, commit, amend, push, or clean up
-worktrees. The job ends with a suggested commit message.
+The user pushes. Never push, amend, or clean up worktrees. Record the work with
+the "writing-commit-messages" skill. If you commit a series, "the diff" below
+means every change since the start of the task.
 
 ## Smallest change
 
@@ -186,5 +187,5 @@ If an honest test is impractical, do not write a bad one. Say so.
    with `gh issue create`.
 9. Report briefly: what you did and why, what you skipped and when to add it.
    Include the proof from step 6.
-10. Call the Skill tool with "writing-commit-messages" to suggest a commit
-    message. Stop.
+10. Call the Skill tool with "writing-commit-messages" to record the work.
+    Stop.

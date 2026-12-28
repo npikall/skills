@@ -59,10 +59,12 @@ My own repo is each repo where I am a major contributor, even if someone else ow
 
 - Prefer jj over git. If a `.jj` directory exists, use jj commands. git's view of the working copy
   is misleading there.
-- You may write commits, but I prefer to commit myself. By default, suggest a commit message with
-  the `writing-commit-messages` skill and stop. Commit only when I ask or a skill tells you to.
-- When you commit, size the commits as the `writing-commit-messages` skill describes. Commit each
-  increment when it is done, because you cannot split it later.
+- In a jj repo, describe your work. When the task is done, run `jj desc` with a message from the
+  `writing-commit-messages` skill.
+- Commit only when the work makes more than one commit. Size the commits as that skill describes.
+  Run `jj commit` for each increment when it is done, and `jj desc` for the last one.
+- If `@` holds changes that are not yours before you start, run `jj new` first.
+- In a git repo, suggest the message and stop. Commit only when I ask or a skill tells you to.
 - To commit, describe only the working copy with `jj desc`, `jj commit` or `git commit`.
 - Start new changes with `jj new`. You may also run `jj new <rev>` on a mutable change.
 - To correct an existing change, run `jj new <rev>` on top of it. Give the new change the subject
@@ -111,4 +113,4 @@ an explicit rewrite.
    asks me which to post to GitHub.
 3. `implement`: agree on acceptance criteria in domain language, TDD at agreed seams, quality
    checks, `no-comments`, proof that it works, then `code-review`.
-4. Suggested commit message. I commit.
+4. In jj, the agent describes the work and commits a series. In git, I commit.

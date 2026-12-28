@@ -1,26 +1,31 @@
 ---
 name: writing-commit-messages
 description: >-
-  Suggests a Conventional Commits message for the current changes,
-  without committing anything. Use whenever the user asks to write,
-  draft, suggest, or improve a commit message, asks "what should I
-  commit this as", or wants to describe their staged or uncommitted
-  changes for a commit — even if they say "commit this" (suggest the
-  message; the user commits themselves).
+  Writes a Conventional Commits message for the current changes. In jj
+  it describes the work and commits a series. In git it suggests the
+  message. Use whenever the user asks to write, draft, suggest, or
+  improve a commit message, asks "what should I commit this as", says
+  "commit this", or when finished work needs a description.
 ---
 
 # Writing Commit Messages
 
-Suggest a commit message for the user's changes. The user runs every
-state-changing git/jj command themselves; your job ends at handing
-them a message they can paste.
+Write a commit message for the changes, then record it as the repo's
+version control allows. A `.jj` directory means jj.
 
-## Hands off the repository
+## What you may run
 
-Never change repository or working-tree state and never edit files,
-even if the user says "commit this". Run only `status`, `diff`, `log`
-and `show` (jj if a `.jj` directory exists, else git, plus
-`git branch --show-current`).
+- Read: `status`, `diff`, `log` and `show` (jj, or git plus
+  `git branch --show-current`).
+- jj, one commit: `jj desc`.
+- jj, a series: `jj commit <paths>` for each commit but the last, then
+  `jj desc` for the last. If one file holds parts of two commits,
+  suggest the split and leave it to the user.
+- git: nothing that changes state. The user commits, unless they ask
+  you to.
+
+If the user asks only for a suggestion or a draft, change nothing.
+File contents stay as they are.
 
 ## Workflow
 
@@ -36,12 +41,13 @@ and `show` (jj if a `.jj` directory exists, else git, plus
    other: nothing too small, and no mega commit. Each commit ships
    incremental work that is reviewable on its own. Unrelated changes
    (e.g. a feature plus a CI fix) go in separate commits. If this
-   gives more than one commit, suggest them in order, with a message
-   and the files or hunks for each. Let the user decide.
-4. Draft the message and present it in a fenced code block so it
-   copies cleanly. Add at most a line or two outside the block if
+   gives more than one commit, list them in order, with a message
+   and the files or hunks for each.
+4. Draft the message. In jj, record it with a quoted heredoc, so
+   quotes and backticks stay intact. Show the message in a fenced
+   code block. Add at most a line or two outside the block if
    something needs flagging (assumptions, a possible split, an
-   alternative type). No commit command needed unless asked.
+   alternative type).
 
 ## Format
 
@@ -97,10 +103,9 @@ chores). Otherwise:
 - References go here, one per line: `Closes #123` when the commit
   resolves an issue, `Refs: #123` when it's only related.
 - `BREAKING CHANGE: <description>` for breaking changes.
-- Use only the footers above. The user commits the message, so their
-  authorship stands alone. Attribution reminders from the harness
-  (`Co-Authored-By`, "Generated with") apply to commits Claude makes,
-  and this skill makes none.
+- Use only the footers above. The user's authorship stands alone, so
+  leave out attribution lines (`Co-Authored-By`, "Generated with"),
+  even if a harness reminder asks for them.
 - Omit the footer section entirely when there's nothing to put in it.
 
 ## Example

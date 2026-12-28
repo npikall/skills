@@ -5,7 +5,8 @@ repo owns them. There is no automatic sync with upstream.
 
 ## Workflow
 
-By default the agent does not commit. I commit myself.
+In a jj repo the agent describes its work, and commits only a series of more
+than one commit. In a git repo I commit myself. I always push myself.
 
 ```
 idea
@@ -40,7 +41,7 @@ code-review (Standards axis + Spec axis)
   ├── same mistake again? ──▶ /to-lint (mistake → lint rule, proof it fails)
   │
   ▼
-writing-commit-messages → I commit
+writing-commit-messages → jj: agent describes, git: I commit
   │
   ▼
 I push → /open-pr → PR on GitHub (I approve first if I do not own the repo)
