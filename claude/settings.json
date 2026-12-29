@@ -31,7 +31,6 @@
       "Bash(jj rebase:*)",
       "Bash(jj restore:*)",
       "Bash(jj split:*)",
-      "Bash(jj squash:*)",
       "Bash(jj undo:*)"
     ],
     "defaultMode": "auto"

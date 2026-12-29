@@ -5,7 +5,6 @@ COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command')
 
 DANGEROUS_PATTERNS=(
   "jj git push"
-  "jj squash"
   "jj split"
   "jj rebase"
   "jj backout"
