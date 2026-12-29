@@ -111,6 +111,6 @@ an explicit rewrite.
 1. `/grill-me` or `/grill-with-docs`: agree on the goal.
 2. Longer tasks: `/to-spec` writes `.scratch/<slug>.md`. `/to-tickets` splits it into tickets and
    asks me which to post to GitHub.
-3. `implement`: agree on acceptance criteria in domain language, TDD at agreed seams, quality
-   checks, `no-comments`, proof that it works, then `code-review`.
-4. In jj, the agent describes the work and commits a series. In git, I commit.
+3. `implement`: TDD at agreed seams, quality checks, `no-comments`, proof that it works, then
+   `code-review`.
+4. Suggested commit message. I commit.
